@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>앱 현황판</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --bg: #f4f5f7; --card: #ffffff; --ink: #16181d; --muted: #6b7280; --line: #e5e7eb;
+  --accent: #3b5bdb; --accent-soft: #e8edff; --good: #1f9d55; --good-soft: #e3f6ea;
+  --warn: #c2410c; --warn-soft: #fff1e6; --test: #7c3aed; --test-soft: #f1eaff;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115; --card: #171a21; --ink: #eceef2; --muted: #9aa1ad; --line: #262a33;
+    --accent: #8aa2ff; --accent-soft: #1d2440; --good: #4ade80; --good-soft: #13291c;
+    --warn: #fb923c; --warn-soft: #2d1c10; --test: #b794f6; --test-soft: #241a38;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 "Pretendard Variable", Pretendard, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.ico { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 56px; }
+
+/* 잠금 화면 */
+#lock { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.lockbox { width: 100%; max-width: 360px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px; box-shadow: var(--shadow); }
+.lockbox h1 { font-size: 20px; margin: 12px 0 4px; }
+.lockbox p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+.lockicon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.lockicon .ico { width: 24px; height: 24px; }
+input[type=password] { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; }
+input[type=password]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.remember { display: flex; gap: 8px; align-items: center; margin: 12px 0 16px; font-size: 14px; color: var(--muted); }
+.primary { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; }
+:root:not([data-theme="light"]) .primary { color: #0f1115; }
+@media (prefers-color-scheme: light) { :root .primary { color: #fff; } }
+.err { color: var(--warn); font-size: 14px; min-height: 20px; margin-top: 10px; }
+
+/* 머리 */
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+header h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.actions { display: flex; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; font-size: 14px; }
+.btn.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.main { color: #0f1115; } }
+.btn:disabled { opacity: .6; cursor: default; }
+.spin .ico { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#toast { margin: -8px 0 16px; font-size: 14px; color: var(--muted); min-height: 0; }
+#toast.show { min-height: 20px; }
+
+/* 타일 */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+.tile .k { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.tile .v { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.tile .v small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+.tile .d { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* 카드 */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.card h2 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.card h2 .note { margin-left: auto; font-weight: 500; font-size: 12px; color: var(--muted); }
+.list { list-style: none; margin: 0; padding: 4px 0; }
+.list li { display: flex; align-items: center; gap: 10px; padding: 9px 16px; }
+.list li + li { border-top: 1px solid var(--line); }
+.list .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list .meta { color: var(--muted); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.empty { padding: 16px; color: var(--muted); font-size: 14px; }
+.bar { position: relative; height: 6px; border-radius: 3px; background: var(--line); width: 90px; flex: none; }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--good); }
+.bar i.soon { background: var(--warn); }
+.num { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 32px; text-align: right; }
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.prod { background: var(--good-soft); color: var(--good); }
+.pill.test { background: var(--test-soft); color: var(--test); }
+.pill.paused { background: var(--line); color: var(--muted); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+
+/* 표 */
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 16px; border-top: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; border-top: 0; background: var(--bg); }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+td .about { color: var(--muted); font-size: 12px; }
+td.msg { max-width: 320px; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.hot { color: var(--good); font-weight: 700; }
+.foot { color: var(--muted); font-size: 12px; margin-top: 20px; text-align: center; }
+
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+  .bar { width: 56px; }
+  td.msg { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="lock">
+  <form class="lockbox" id="lockform">
+    <div class="lockicon"><svg class="ico" data-i="lock"></svg></div>
+    <h1>앱 현황판</h1>
+    <p>데이터는 암호화되어 있어요. 비밀번호를 넣으면 이 브라우저 안에서만 풀어서 보여 줘요.</p>
+    <input type="password" id="pw" placeholder="비밀번호" autocomplete="current-password" autofocus>
+    <label class="remember"><input type="checkbox" id="remember"> 이 기기에서 기억하기</label>
+    <button class="primary" type="submit" id="unlockbtn">열기</button>
+    <div class="err" id="err"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>앱 현황판</h1>
+        <div class="sub" id="updated"></div>
+      </div>
+      <div class="actions">
+        <button class="btn main" id="refresh"><svg class="ico" data-i="refresh"></svg>업데이트</button>
+        <button class="btn" id="logout" title="잠그기"><svg class="ico" data-i="out"></svg>잠그기</button>
+      </div>
+    </header>
+    <div id="toast"></div>
+
+    <section class="tiles" id="tiles"></section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2><svg class="ico" data-i="cal"></svg>업데이트 기한 <span class="note">출시 앱은 한 달에 한 번 업데이트</span></h2>
+        <ul class="list" id="due"></ul>
+      </section>
+      <section class="card">
+        <h2><svg class="ico" data-i="phone"></svg>설치된 기기 <span class="note" id="instnote"></span></h2>
+        <ul class="list" id="installs"></ul>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom:16px" id="checkcard">
+      <h2><svg class="ico" data-i="warn"></svg>확인할 것</h2>
+      <ul class="list" id="checks"></ul>
+    </section>
+
+    <section class="card">
+      <h2><svg class="ico" data-i="stack"></svg>프로젝트 <span class="note">최근 7일 커밋 순</span></h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>앱</th><th>단계</th><th>버전</th><th class="r">7일 커밋</th><th>마지막 커밋</th><th class="msg">마지막 메시지</th></tr></thead>
+        <tbody id="projects"></tbody>
+      </table></div>
+    </section>
+
+    <div class="foot">아이콘: Phosphor Icons (MIT) · 글꼴: Pretendard (OFL)</div>
+  </div>
+</div>
+
+<script>
+// Phosphor Icons (MIT) — https://phosphoricons.com, Iconify ph 세트에서 가져옴
+const ICONS = {
+  lock: 'M128 112a28 28 0 0 0-8 54.83V184a8 8 0 0 0 16 0v-17.17a28 28 0 0 0-8-54.83m0 40a12 12 0 1 1 12-12a12 12 0 0 1-12 12m80-72h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Zm112 152H48V96h160z',
+  refresh: 'M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z',
+  cal: 'M208 32h-24v-8a8 8 0 0 0-16 0v8H88v-8a8 8 0 0 0-16 0v8H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16M72 48v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v32H48V48Zm136 160H48V96h160zm-38.34-85.66a8 8 0 0 1 0 11.32l-48 48a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L116 164.69l42.34-42.35a8 8 0 0 1 11.32 0',
+  phone: 'M176 16H80a24 24 0 0 0-24 24v176a24 24 0 0 0 24 24h96a24 24 0 0 0 24-24V40a24 24 0 0 0-24-24M72 64h112v128H72Zm8-32h96a8 8 0 0 1 8 8v8H72v-8a8 8 0 0 1 8-8m96 192H80a8 8 0 0 1-8-8v-8h112v8a8 8 0 0 1-8 8',
+  commit: 'M248 120h-64.58a56 56 0 0 0-110.84 0H8a8 8 0 0 0 0 16h64.58a56 56 0 0 0 110.84 0H248a8 8 0 0 0 0-16m-120 48a40 40 0 1 1 40-40a40 40 0 0 1-40 40',
+  warn: 'M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 192a88 88 0 1 1 88-88a88.1 88.1 0 0 1-88 88m-8-80V80a8 8 0 0 1 16 0v56a8 8 0 0 1-16 0m20 36a12 12 0 1 1-12-12a12 12 0 0 1 12 12',
+  stack: 'M230.91 172a8 8 0 0 1-2.91 10.91l-96 56a8 8 0 0 1-8.06 0l-96-56A8 8 0 0 1 36 169.09l92 53.65l92-53.65a8 8 0 0 1 10.91 2.91M220 121.09l-92 53.65l-92-53.65a8 8 0 0 0-8 13.82l96 56a8 8 0 0 0 8.06 0l96-56a8 8 0 1 0-8.06-13.82M24 80a8 8 0 0 1 4-6.91l96-56a8 8 0 0 1 8.06 0l96 56a8 8 0 0 1 0 13.82l-96 56a8 8 0 0 1-8.06 0l-96-56A8 8 0 0 1 24 80m23.88 0L128 126.74L208.12 80L128 33.26Z',
+  out: 'M120 216a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V40a8 8 0 0 1 8-8h64a8 8 0 0 1 0 16H56v160h56a8 8 0 0 1 8 8m109.66-93.66l-40-40a8 8 0 0 0-11.32 11.32L204.69 120H112a8 8 0 0 0 0 16h92.69l-26.35 26.34a8 8 0 0 0 11.32 11.32l40-40a8 8 0 0 0 0-11.32',
+  rocket: 'M223.85 47.12a16 16 0 0 0-15-15c-12.58-.75-44.73.4-71.41 27.07L132.69 64H74.36A15.9 15.9 0 0 0 63 68.68L28.7 103a16 16 0 0 0 9.07 27.16l38.47 5.37l44.21 44.21l5.37 38.49a15.94 15.94 0 0 0 10.78 12.92a16.1 16.1 0 0 0 5.1.83a15.9 15.9 0 0 0 11.3-4.68l34.32-34.3a15.9 15.9 0 0 0 4.68-11.36v-58.33l4.77-4.77c26.68-26.68 27.83-58.83 27.08-71.42M74.36 80h42.33l-39.53 39.52L40 114.34Zm74.41-9.45a76.65 76.65 0 0 1 59.11-22.47a76.46 76.46 0 0 1-22.42 59.16L128 164.68L91.32 128ZM176 181.64L141.67 216l-5.19-37.17L176 139.31Z',
+};
+function icon(name) { return `<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="${ICONS[name]}"/></svg>`; }
+document.querySelectorAll('svg[data-i]').forEach((el) => { el.outerHTML = icon(el.dataset.i); });
+
+const HELPER = 'http://127.0.0.1:8765';
+const KEY_STORE = 'appboard.pw';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+let password = null;
+
+function store(get, val) {
+  try {
+    if (get) return localStorage.getItem(KEY_STORE);
+    if (val == null) localStorage.removeItem(KEY_STORE); else localStorage.setItem(KEY_STORE, val);
+  } catch (e) { return null; }
+}
+
+async function decrypt(enc, pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(enc.salt), iterations: enc.iter }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(enc.iv) }, key, b64(enc.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function fetchEnc() {
+  const r = await fetch('data.enc.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('데이터 파일을 받지 못했어요');
+  return r.json();
+}
+
+async function unlock(pw, remember) {
+  const enc = await fetchEnc();
+  const data = await decrypt(enc, pw);
+  password = pw;
+  if (remember) store(false, pw);
+  $('lock').hidden = true; $('app').hidden = false;
+  render(data);
+}
+
+$('lockform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pw = $('pw').value; if (!pw) return;
+  $('unlockbtn').disabled = true; $('err').textContent = '';
+  try { await unlock(pw, $('remember').checked); }
+  catch (err) { $('err').textContent = err.name === 'OperationError' ? '비밀번호가 맞지 않아요' : err.message; }
+  $('unlockbtn').disabled = false;
+});
+
+$('logout').addEventListener('click', () => {
+  store(false, null); password = null;
+  $('app').hidden = true; $('lock').hidden = false; $('pw').value = ''; $('pw').focus();
+});
+
+$('refresh').addEventListener('click', async () => {
+  const btn = $('refresh');
+  btn.disabled = true; btn.classList.add('spin');
+  toast('이 PC에서 데이터를 새로 모으고 있어요. 1~2분 걸려요.');
+  try {
+    const r = await fetch(HELPER + '/refresh', { method: 'POST' });
+    const body = await r.json();
+    if (!r.ok) throw new Error(body.error || '갱신에 실패했어요');
+    render(await decrypt(body.enc, password));
+    toast('업데이트했어요. ' + (body.log || '').split('\n').filter((l) => l.includes('실패')).join(' '));
+  } catch (err) {
+    if (err instanceof TypeError) {
+      toast('업데이트는 도우미가 켜진 이 PC에서만 돼요. 지금은 마지막으로 올린 데이터를 다시 불러왔어요.');
+      try { render(await decrypt(await fetchEnc(), password)); } catch (e) {}
+    } else toast(err.message);
+  }
+  btn.disabled = false; btn.classList.remove('spin');
+});
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.toggle('show', !!msg); }
+
+const fmtTime = (iso) => {
+  const d = new Date(iso);
+  return isNaN(d) ? '' : d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+};
+const daysLeft = (due) => Math.round((new Date(due + 'T00:00:00+09:00') - new Date(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' }) + 'T00:00:00+09:00')) / 864e5);
+
+function stageOf(p, stages) {
+  if (stages[p.project] === 'paused') return 'paused';
+  if (p.on_play === 'yes') return 'prod';
+  return 'test';
+}
+const STAGE = { prod: ['출시', 'prod'], test: ['준비 중', 'test'], paused: ['중단', 'paused'] };
+
+function render(d) {
+  const P = d.projects || [], I = d.installs || [], D = d.due || [], S = d.stages || {};
+  $('updated').textContent = '마지막 갱신 ' + fmtTime(d.generated_at);
+
+  const prod = P.filter((p) => stageOf(p, S) === 'prod').length;
+  const active = P.filter((p) => +p.commits_7d > 0).length;
+  let rel = 0, test = 0, through = '';
+  for (const i of I) { (i.on_play === 'yes' ? (rel += +i.active_devices || 0) : (test += +i.active_devices || 0)); if (i.data_through > through) through = i.data_through; }
+  const soonest = D.filter((x) => x.due).map((x) => ({ ...x, left: daysLeft(x.due) })).sort((a, b) => a.left - b.left);
+  const alerts = soonest.filter((x) => x.left <= 7).length;
+
+  $('tiles').innerHTML = [
+    ['stack', '프로젝트', P.length, '개', `최근 7일 커밋 ${active}곳`],
+    ['rocket', '출시 앱', prod, '개', `준비 중 ${P.filter((p) => stageOf(p, S) === 'test').length}개`],
+    ['cal', '가장 가까운 기한', soonest[0] ? soonest[0].left : '-', '일', soonest[0] ? `${esc(soonest[0].app)} · ${soonest[0].due.slice(5)}` : '기한 없음'],
+    ['phone', '설치된 기기', rel + test, '대', `출시 ${rel} · 테스트 ${test}`],
+  ].map(([i, k, v, u, dd]) => `<div class="tile"><div class="k">${icon(i)}${k}</div><div class="v">${v}<small>${u}</small></div><div class="d">${dd}</div></div>`).join('');
+
+  $('due').innerHTML = soonest.length ? soonest.map((x) => {
+    const pct = Math.max(0, Math.min(100, (x.left / 30) * 100));
+    const soon = x.left <= 7;
+    return `<li><span class="name">${esc(x.app)}</span><span class="meta">${x.due.slice(5)}</span><span class="bar"><i class="${soon ? 'soon' : ''}" style="width:${pct}%"></i></span><span class="num ${soon ? '' : ''}">${x.left < 0 ? `<span class="pill warn">${-x.left}일 지남</span>` : x.left + '일'}</span></li>`;
+  }).join('') : '<li class="empty">출시 앱이 없어요</li>';
+
+  $('instnote').textContent = through ? `Play 보고서 ${through.slice(5)}까지` : '';
+  const inst = [...I].sort((a, b) => (+b.active_devices || 0) - (+a.active_devices || 0));
+  $('installs').innerHTML = inst.length ? inst.map((i) => {
+    const ch = +i.active_change_30d || 0;
+    return `<li><span class="name">${esc(i.app_name || i.project)}</span>${i.on_play === 'yes' ? '' : '<span class="pill test">테스트</span>'}<span class="meta">30일 ${ch >= 0 ? '+' : ''}${ch}</span><span class="num">${+i.active_devices || 0}</span></li>`;
+  }).join('') : '<li class="empty">설치 통계가 없어요</li>';
+
+  const checks = [];
+  for (const x of soonest) if (x.left <= 7) checks.push(`<span class="pill warn">기한</span><span class="name">${esc(x.app)} ${x.left < 0 ? -x.left + '일 지남' : x.left + '일 남음'}</span>`);
+  for (const p of P) {
+    if (p.note) checks.push(`<span class="pill paused">브랜치</span><span class="name">${esc(p.app_name || p.project)} · ${esc(p.note)}</span>`);
+    if (+p.uncommitted > 0) checks.push(`<span class="pill test">미커밋</span><span class="name">${esc(p.app_name || p.project)} · 커밋 안 된 변경 ${+p.uncommitted}개</span>`);
+  }
+  $('checks').innerHTML = checks.length ? checks.map((c) => `<li>${c}</li>`).join('') : '<li class="empty">확인할 것이 없어요</li>';
+  if (!alerts) {} // 기한 알림은 위 목록에 함께 표시
+
+  const sorted = [...P].sort((a, b) => (+b.commits_7d || 0) - (+a.commits_7d || 0) || String(b.last_commit).localeCompare(String(a.last_commit)));
+  $('projects').innerHTML = sorted.map((p) => {
+    const [label, cls] = STAGE[stageOf(p, S)];
+    return `<tr><td><div>${esc(p.app_name || p.project)}</div><div class="about">${esc(p.about)}</div></td><td><span class="pill ${cls}">${label}</span></td><td>${esc(p.version)}</td><td class="r ${+p.commits_7d > 0 ? 'hot' : ''}">${+p.commits_7d || 0}</td><td>${esc(String(p.last_commit).slice(5))}</td><td class="msg" title="${esc(p.last_message)}">${esc(p.last_message)}</td></tr>`;
+  }).join('');
+}
+
+const saved = store(true);
+if (saved) unlock(saved, true).catch(() => { store(false, null); });
+</script>
+</body>
+</html>
