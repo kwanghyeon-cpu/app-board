@@ -181,7 +181,7 @@ const ICONS = {
 function icon(name) { return `<svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="${ICONS[name]}"/></svg>`; }
 document.querySelectorAll('svg[data-i]').forEach((el) => { el.outerHTML = icon(el.dataset.i); });
 
-const HELPER = 'http://127.0.0.1:8765';
+const HELPER = 'http://127.0.0.1:8781';
 const KEY_STORE = 'appboard.pw';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
